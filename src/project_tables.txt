@@ -1,0 +1,483 @@
+SQL> create table USERS(user_id number(50) PRIMARY KEY, name varchar2(80), email varchar2(80) UNIQUE, password varchar2(100), role varchar2(20), status varchar2(20));
+create table USERS(user_id number(50) PRIMARY KEY, name varchar2(80), email varchar2(80) UNIQUE, password varchar2(100), role varchar2(20), status varchar2(20))
+                                  *
+ERROR at line 1:
+ORA-01727: numeric precision specifier is out of range (1 to 38) 
+
+
+SQL> create table USERS(user_id number(30) PRIMARY KEY, name varchar2(30), email varchar2(30) UNIQUE, password varchar2(35), role varchar2(20), status varchar2(20));
+
+Table created.
+
+SQL> create table COMPANY(company_id number(20) PRIMARY KEY, company_name varchar2(35), website varchar2(35), approved varchar2(10));
+
+Table created.
+
+SQL> select
+  2  ;
+
+*
+ERROR at line 2:
+ORA-00936: missing expression 
+
+
+SQL> select * from tab;
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+USERS                                                                           
+TABLE                                                                           
+                                                                                
+COMPANY                                                                         
+TABLE                                                                           
+                                                                                
+
+SQL> create table STUDENT(user_id number(30) PRIMARY KEY, roll_no varchar2(20) UNIQUE NOT NULL,branch varchar2(20) NOT NULL, cgpa number(3,2), phone varchar2(15), backlogs number(5), profile_completion number(5), FOREIGN KEY user_id references USERS(user_id));
+create table STUDENT(user_id number(30) PRIMARY KEY, roll_no varchar2(20) UNIQUE NOT NULL,branch varchar2(20) NOT NULL, cgpa number(3,2), phone varchar2(15), backlogs number(5), profile_completion number(5), FOREIGN KEY user_id references USERS(user_id))
+                                                                                                                                                                                                                            *
+ERROR at line 1:
+ORA-00906: missing left parenthesis 
+
+
+SQL> create table STUDENT(user_id number(30) PRIMARY KEY, roll_no varchar2(20) UNIQUE NOT NULL,branch varchar2(20) NOT NULL, cgpa number(3,2), phone varchar2(15), backlogs number(5), profile_completion number(5), FOREIGN KEY (user_id) references USERS(user_id));
+
+Table created.
+
+SQL> create table STUDENT_SKILL(user_id number(30), skill varchar2(20), FOREIGN KEY (user_id) references STUDENT(user_id), PRIMARY KEY(user_id,skill));
+
+Table created.
+
+SQL> select * from tab;
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+USERS                                                                           
+TABLE                                                                           
+                                                                                
+COMPANY                                                                         
+TABLE                                                                           
+                                                                                
+STUDENT                                                                         
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+STUDENT_SKILL                                                                   
+TABLE                                                                           
+                                                                                
+
+SQL> create table RECRUITERS(user_id number(30),company_id number(20), FOREIGN KEY(user_id) references USERS(user_id), FOREIGN KEY(company_id) references COMPANY(company_id));
+
+Table created.
+
+SQL> create table DRIVE(drive_id number(20) PRIMARY KEY, company_id number(20), job_role varchar2(10), package number(20), location varchar2(30), drive_date DATE, FOREIGN KEY(company_id) references COMPANY(company_id));
+
+Table created.
+
+SQL> create table DRIVE_BRANCH(drive_id number(20), branch varchar2(10), FOREIGN KEY(drive_id) references DRIVE(drive_id), PRIMARY KEY(drive_id, branch));
+
+Table created.
+
+SQL> select * from tab;
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+RECRUITERS                                                                      
+TABLE                                                                           
+                                                                                
+DRIVE                                                                           
+TABLE                                                                           
+                                                                                
+DRIVE_BRANCH                                                                    
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+USERS                                                                           
+TABLE                                                                           
+                                                                                
+COMPANY                                                                         
+TABLE                                                                           
+                                                                                
+STUDENT                                                                         
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+STUDENT_SKILL                                                                   
+TABLE                                                                           
+                                                                                
+
+7 rows selected.
+
+SQL> create table CRITERIA(drive_id number(20) PRIMARY KEY, min_cgpa number(3,2), max_backlogs number(15), FOREIGN KEY(drive_id) references DRIVE(drive_id));
+
+Table created.
+
+SQL> create table APPLICATION(user_id number(30), drive_id number(20), applied_date DATE, status varchar2(20), PRIMARY KEY(user_id, drive_id), FOREIGN KEY(user_id) references STUDENT(user_id), FOREIGN KEY(drive_id) references DRIVE(drive_id));
+
+Table created.
+
+SQL> create table ROUND(drive_id number(20), round_name varchar2(20), round_order number(5), PRIMARY KEY(drive_id, round_name), FOREIGN KEY(drive_id) references DRIVE(drive_id));
+
+Table created.
+
+SQL> create table OFFER(user_id number(30), drive_id number(20), package number(25), offer_date DATE, PRIMARY KEY(user_id,drive_id), FOREIGN KEY (user_id) references STUDENT (user_id), FOREIGN KEY (drive_id) references DRIVE(drive_id));
+
+Table created.
+
+SQL> select * from tab;
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+RECRUITERS                                                                      
+TABLE                                                                           
+                                                                                
+DRIVE                                                                           
+TABLE                                                                           
+                                                                                
+DRIVE_BRANCH                                                                    
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+USERS                                                                           
+TABLE                                                                           
+                                                                                
+COMPANY                                                                         
+TABLE                                                                           
+                                                                                
+STUDENT                                                                         
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+STUDENT_SKILL                                                                   
+TABLE                                                                           
+                                                                                
+CRITERIA                                                                        
+TABLE                                                                           
+                                                                                
+APPLICATION                                                                     
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+ROUND                                                                           
+TABLE                                                                           
+                                                                                
+OFFER                                                                           
+TABLE                                                                           
+                                                                                
+
+11 rows selected.
+
+SQL> create table RESUME(resume_id number(10) PRIMARY KEY, user_id number(30), file_path varchar2(35), upload_date DATE, FOREIGN KEY (user_id) references STUDENT(user_id));
+
+Table created.
+
+SQL> create table INTERVIEW_EXPERIENCE( user_id number(30), content varchar2(35), posted_date DATE, PRIMARY KEY(user_id, posted_date), FOREIGN KEY(user_id) references STUDENT(user_id));
+
+Table created.
+
+SQL> create table NOTIFICATION(user_id number(30), message varchar2(30), is_read varchar2(5), created_at DATE, PRIMARY KEY (user_id, created_at), FOREIGN KEY (user_id) references USERS(user_id));
+
+Table created.
+
+SQL> select * from tab;
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+RECRUITERS                                                                      
+TABLE                                                                           
+                                                                                
+DRIVE                                                                           
+TABLE                                                                           
+                                                                                
+DRIVE_BRANCH                                                                    
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+USERS                                                                           
+TABLE                                                                           
+                                                                                
+COMPANY                                                                         
+TABLE                                                                           
+                                                                                
+STUDENT                                                                         
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+STUDENT_SKILL                                                                   
+TABLE                                                                           
+                                                                                
+CRITERIA                                                                        
+TABLE                                                                           
+                                                                                
+APPLICATION                                                                     
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+ROUND                                                                           
+TABLE                                                                           
+                                                                                
+OFFER                                                                           
+TABLE                                                                           
+                                                                                
+RESUME                                                                          
+TABLE                                                                           
+                                                                                
+
+TNAME                                                                           
+--------------------------------------------------------------------------------
+TABTYPE        CLUSTERID                                                        
+------------- ----------                                                        
+INTERVIEW_EXPERIENCE                                                            
+TABLE                                                                           
+                                                                                
+NOTIFICATION                                                                    
+TABLE                                                                           
+                                                                                
+
+14 rows selected.
+
+SQL> desc users;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ USER_ID                                   NOT NULL NUMBER(30)
+ NAME                                               VARCHAR2(30)
+ EMAIL                                              VARCHAR2(30)
+ PASSWORD                                           VARCHAR2(35)
+ ROLE                                               VARCHAR2(20)
+ STATUS                                             VARCHAR2(20)
+
+SQL> INSERT INTO USERS VALUES (1,'Dhriti','dhriti@gmail.com','pass','STUDENT','ACTIVE');
+
+1 row created.
+
+SQL> INSERT INTO USERS VALUES (2,'Hasini','hasini@gmail.com','pass','STUDENT','ACTIVE');
+
+1 row created.
+
+SQL> INSERT INTO USERS VALUES (3,'TCS HR','hr@tcs.com','pass','RECRUITER','ACTIVE');
+
+1 row created.
+
+SQL> desc STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ USER_ID                                   NOT NULL NUMBER(30)
+ ROLL_NO                                   NOT NULL VARCHAR2(20)
+ BRANCH                                    NOT NULL VARCHAR2(20)
+ CGPA                                               NUMBER(3,2)
+ PHONE                                              VARCHAR2(15)
+ BACKLOGS                                           NUMBER(5)
+ PROFILE_COMPLETION                                 NUMBER(5)
+
+SQL> INSERT INTO STUDENT VALUES (1,'737013','IT',9.2,'9876543210',0,100);
+
+1 row created.
+
+SQL> INSERT INTO STUDENT VALUES (2,'737015','CSE',8.8,'9123456780',0,90);
+
+1 row created.
+
+SQL> desc company;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ COMPANY_ID                                NOT NULL NUMBER(20)
+ COMPANY_NAME                                       VARCHAR2(35)
+ WEBSITE                                            VARCHAR2(35)
+ APPROVED                                           VARCHAR2(10)
+
+SQL> INSERT INTO COMPANY VALUES (101,'TCS','www.tcs.com','YES');
+
+1 row created.
+
+SQL> desc drive;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DRIVE_ID                                  NOT NULL NUMBER(20)
+ COMPANY_ID                                         NUMBER(20)
+ JOB_ROLE                                           VARCHAR2(10)
+ PACKAGE                                            NUMBER(20)
+ LOCATION                                           VARCHAR2(30)
+ DRIVE_DATE                                         DATE
+
+SQL> INSERT INTO DRIVE VALUES (201,101,'Software Engineer',7,'Hyderabad',SYSDATE);
+INSERT INTO DRIVE VALUES (201,101,'Software Engineer',7,'Hyderabad',SYSDATE)
+                                  *
+ERROR at line 1:
+ORA-12899: value too large for column "CAREERBRIDGE_DHRITI"."DRIVE"."JOB_ROLE" 
+(actual: 17, maximum: 10) 
+
+
+SQL> Alter table DRIVE MODIFY job_role varchar2(35);
+
+Table altered.
+
+SQL> INSERT INTO DRIVE VALUES (201,101,'Software Engineer',7,'Hyderabad',SYSDATE);
+
+1 row created.
+
+SQL> desc criteria;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DRIVE_ID                                  NOT NULL NUMBER(20)
+ MIN_CGPA                                           NUMBER(3,2)
+ MAX_BACKLOGS                                       NUMBER(15)
+
+SQL> INSERT INTO CRITERIA VALUES (201,9.0,1);
+
+1 row created.
+
+SQL> INSERT INTO APPLICATION VALUES (1,201,SYSDATE,'APPLIED');
+
+1 row created.
+
+SQL> INSERT INTO APPLICATION VALUES (2,201,SYSDATE,'APPLIED');
+
+1 row created.
+
+SQL> SELECT * FROM STUDENT;
+
+   USER_ID ROLL_NO              BRANCH                     CGPA PHONE           
+---------- -------------------- -------------------- ---------- --------------- 
+  BACKLOGS PROFILE_COMPLETION                                                   
+---------- ------------------                                                   
+         1 737013               IT                          9.2 9876543210      
+         0                100                                                   
+                                                                                
+         2 737015               CSE                         8.8 9123456780      
+         0                 90                                                   
+                                                                                
+
+SQL> Select a.user_id from Application a JOIN Student s ON a.user_id=s.user_id JOIN CRITERIA c on a.drive_id=c.drive_id where a.drive_id=201 AND (s.cgpa< c.min_cgpa OR s.backlogs
+  2  
+SQL> Select a.user_id from Application a JOIN Student s ON a.user_id=s.user_id JOIN CRITERIA c on a.drive_id=c.drive_id where a.drive_id=201 AND (s.cgpa< c.min_cgpa OR s.backlogs > c.max_backlogs);
+
+   USER_ID                                                                      
+----------                                                                      
+         2                                                                      
+
+SQL> SELECT COUNT(*) AS total_students FROM STUDENT;
+
+TOTAL_STUDENTS                                                                  
+--------------                                                                  
+             2                                                                  
+
+SQL> SELECT AVG(cgpa) AS average_cgpa FROM STUDENT;
+
+AVERAGE_CGPA                                                                    
+------------                                                                    
+           9                                                                    
+
+SQL> Select branch, Count(*) from Student GROUP BY branch;
+
+BRANCH                 COUNT(*)                                                 
+-------------------- ----------                                                 
+IT                            1                                                 
+CSE                           1                                                 
+
+SQL>  INSERT INTO USERS VALUES (3,'Ganesh','ganesh@gmail.com','pass','STUDENT','ACTIVE');
+ INSERT INTO USERS VALUES (3,'Ganesh','ganesh@gmail.com','pass','STUDENT','ACTIVE')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (CAREERBRIDGE_DHRITI.SYS_C008220) violated 
+
+
+SQL>  INSERT INTO USERS VALUES (4,'Ganesh','ganesh@gmail.com','pass','STUDENT','ACTIVE');
+
+1 row created.
+
+SQL> INSERT INTO STUDENT VALUES (4,'737014','IT',8.0,'2334536780',1,70);
+
+1 row created.
+
+SQL> SELECT branch, COUNT(*)
+  2  FROM STUDENT
+  3  GROUP BY branch
+  4  HAVING COUNT(*) >1;
+
+BRANCH                 COUNT(*)                                                 
+-------------------- ----------                                                 
+IT                            2                                                 
+
+SQL> select drive_id, COUNT(user_id) from APPLICATION group by drive_id;
+
+  DRIVE_ID COUNT(USER_ID)                                                       
+---------- --------------                                                       
+       201              2                                                       
+
+SQL> select user_id from Student where cgpa>=(Select min_cgpa from criteria where drive_id=201) and backlogs<=(select max_backlogs from criteria where drive_id=201);
+
+   USER_ID                                                                      
+----------                                                                      
+         1                                                                      
+
+SQL> select user_id from application where drive_id in(select drive_id from drive where company_id=101);
+
+   USER_ID                                                                      
+----------                                                                      
+         1                                                                      
+         2                                                                      
+
+SQL> select user_id from Student where user_id NOT IN(select user_id from application);
+
+   USER_ID                                                                      
+----------                                                                      
+         4                                                                      
+
+SQL> desc INTERVIEW_EXPERIENCEA;
+ERROR:
+ORA-04043: object INTERVIEW_EXPERIENCEA does not exist 
+
+
+SQL> desc INTERVIEW_EXPERIENCE;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ USER_ID                                   NOT NULL NUMBER(30)
+ CONTENT                                            VARCHAR2(35)
+ POSTED_DATE                               NOT NULL DATE
+
+SQL> spool off;
